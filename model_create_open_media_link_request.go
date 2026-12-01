@@ -626,7 +626,6 @@ func (o *CreateOpenMediaLinkRequest) UnmarshalJSON(data []byte) (err error) {
 	varCreateOpenMediaLinkRequest := _CreateOpenMediaLinkRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varCreateOpenMediaLinkRequest)
 
 	if err != nil {

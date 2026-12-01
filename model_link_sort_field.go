@@ -44,15 +44,9 @@ func (v *LinkSortField) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := LinkSortField(value)
-	for _, existing := range AllowedLinkSortFieldEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid LinkSortField", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = LinkSortField(value)
+	return nil
 }
 
 // NewLinkSortFieldFromValue returns a pointer to a valid LinkSortField

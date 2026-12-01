@@ -663,7 +663,6 @@ func (o *CreateThankYouLinkRequest) UnmarshalJSON(data []byte) (err error) {
 	varCreateThankYouLinkRequest := _CreateThankYouLinkRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varCreateThankYouLinkRequest)
 
 	if err != nil {

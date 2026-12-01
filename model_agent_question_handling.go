@@ -42,15 +42,9 @@ func (v *AgentQuestionHandling) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := AgentQuestionHandling(value)
-	for _, existing := range AllowedAgentQuestionHandlingEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid AgentQuestionHandling", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = AgentQuestionHandling(value)
+	return nil
 }
 
 // NewAgentQuestionHandlingFromValue returns a pointer to a valid AgentQuestionHandling

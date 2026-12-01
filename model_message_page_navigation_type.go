@@ -38,15 +38,9 @@ func (v *MessagePageNavigationType) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := MessagePageNavigationType(value)
-	for _, existing := range AllowedMessagePageNavigationTypeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid MessagePageNavigationType", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = MessagePageNavigationType(value)
+	return nil
 }
 
 // NewMessagePageNavigationTypeFromValue returns a pointer to a valid MessagePageNavigationType

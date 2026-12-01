@@ -42,15 +42,9 @@ func (v *PageThemeElementJob) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := PageThemeElementJob(value)
-	for _, existing := range AllowedPageThemeElementJobEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid PageThemeElementJob", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = PageThemeElementJob(value)
+	return nil
 }
 
 // NewPageThemeElementJobFromValue returns a pointer to a valid PageThemeElementJob

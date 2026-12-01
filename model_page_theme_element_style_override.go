@@ -145,7 +145,6 @@ func (o *PageThemeElementStyleOverride) UnmarshalJSON(data []byte) (err error) {
 	varPageThemeElementStyleOverride := _PageThemeElementStyleOverride{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varPageThemeElementStyleOverride)
 
 	if err != nil {

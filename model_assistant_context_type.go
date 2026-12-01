@@ -48,15 +48,9 @@ func (v *AssistantContextType) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := AssistantContextType(value)
-	for _, existing := range AllowedAssistantContextTypeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid AssistantContextType", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = AssistantContextType(value)
+	return nil
 }
 
 // NewAssistantContextTypeFromValue returns a pointer to a valid AssistantContextType

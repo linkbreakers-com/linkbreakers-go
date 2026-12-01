@@ -165,7 +165,6 @@ func (o *CreatePublicMediaUploadRequest) UnmarshalJSON(data []byte) (err error) 
 	varCreatePublicMediaUploadRequest := _CreatePublicMediaUploadRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varCreatePublicMediaUploadRequest)
 
 	if err != nil {

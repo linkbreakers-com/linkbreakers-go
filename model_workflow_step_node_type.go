@@ -38,15 +38,9 @@ func (v *WorkflowStepNodeType) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := WorkflowStepNodeType(value)
-	for _, existing := range AllowedWorkflowStepNodeTypeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid WorkflowStepNodeType", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = WorkflowStepNodeType(value)
+	return nil
 }
 
 // NewWorkflowStepNodeTypeFromValue returns a pointer to a valid WorkflowStepNodeType

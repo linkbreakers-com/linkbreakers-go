@@ -80,15 +80,9 @@ func (v *DnsProvider) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := DnsProvider(value)
-	for _, existing := range AllowedDnsProviderEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid DnsProvider", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = DnsProvider(value)
+	return nil
 }
 
 // NewDnsProviderFromValue returns a pointer to a valid DnsProvider

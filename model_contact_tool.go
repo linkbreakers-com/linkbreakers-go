@@ -60,15 +60,9 @@ func (v *ContactTool) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := ContactTool(value)
-	for _, existing := range AllowedContactToolEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid ContactTool", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = ContactTool(value)
+	return nil
 }
 
 // NewContactToolFromValue returns a pointer to a valid ContactTool

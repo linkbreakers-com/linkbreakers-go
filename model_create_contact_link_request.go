@@ -663,7 +663,6 @@ func (o *CreateContactLinkRequest) UnmarshalJSON(data []byte) (err error) {
 	varCreateContactLinkRequest := _CreateContactLinkRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varCreateContactLinkRequest)
 
 	if err != nil {

@@ -46,15 +46,9 @@ func (v *PageThemeBorderStyle) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := PageThemeBorderStyle(value)
-	for _, existing := range AllowedPageThemeBorderStyleEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid PageThemeBorderStyle", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = PageThemeBorderStyle(value)
+	return nil
 }
 
 // NewPageThemeBorderStyleFromValue returns a pointer to a valid PageThemeBorderStyle

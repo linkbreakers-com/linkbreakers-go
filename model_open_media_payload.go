@@ -108,7 +108,6 @@ func (o *OpenMediaPayload) UnmarshalJSON(data []byte) (err error) {
 	varOpenMediaPayload := _OpenMediaPayload{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varOpenMediaPayload)
 
 	if err != nil {

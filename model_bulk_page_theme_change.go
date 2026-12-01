@@ -219,7 +219,6 @@ func (o *BulkPageThemeChange) UnmarshalJSON(data []byte) (err error) {
 	varBulkPageThemeChange := _BulkPageThemeChange{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varBulkPageThemeChange)
 
 	if err != nil {

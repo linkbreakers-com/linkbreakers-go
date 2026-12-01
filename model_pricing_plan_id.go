@@ -42,15 +42,9 @@ func (v *PricingPlanId) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := PricingPlanId(value)
-	for _, existing := range AllowedPricingPlanIdEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid PricingPlanId", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = PricingPlanId(value)
+	return nil
 }
 
 // NewPricingPlanIdFromValue returns a pointer to a valid PricingPlanId

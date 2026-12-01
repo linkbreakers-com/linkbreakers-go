@@ -62,15 +62,9 @@ func (v *InAppBrowser) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := InAppBrowser(value)
-	for _, existing := range AllowedInAppBrowserEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid InAppBrowser", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = InAppBrowser(value)
+	return nil
 }
 
 // NewInAppBrowserFromValue returns a pointer to a valid InAppBrowser

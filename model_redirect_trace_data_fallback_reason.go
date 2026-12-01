@@ -36,15 +36,9 @@ func (v *RedirectTraceDataFallbackReason) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := RedirectTraceDataFallbackReason(value)
-	for _, existing := range AllowedRedirectTraceDataFallbackReasonEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid RedirectTraceDataFallbackReason", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = RedirectTraceDataFallbackReason(value)
+	return nil
 }
 
 // NewRedirectTraceDataFallbackReasonFromValue returns a pointer to a valid RedirectTraceDataFallbackReason

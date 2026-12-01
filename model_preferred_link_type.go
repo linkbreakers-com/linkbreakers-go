@@ -42,15 +42,9 @@ func (v *PreferredLinkType) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := PreferredLinkType(value)
-	for _, existing := range AllowedPreferredLinkTypeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid PreferredLinkType", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = PreferredLinkType(value)
+	return nil
 }
 
 // NewPreferredLinkTypeFromValue returns a pointer to a valid PreferredLinkType

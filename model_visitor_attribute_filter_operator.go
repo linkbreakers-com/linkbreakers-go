@@ -80,15 +80,9 @@ func (v *VisitorAttributeFilterOperator) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := VisitorAttributeFilterOperator(value)
-	for _, existing := range AllowedVisitorAttributeFilterOperatorEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid VisitorAttributeFilterOperator", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = VisitorAttributeFilterOperator(value)
+	return nil
 }
 
 // NewVisitorAttributeFilterOperatorFromValue returns a pointer to a valid VisitorAttributeFilterOperator

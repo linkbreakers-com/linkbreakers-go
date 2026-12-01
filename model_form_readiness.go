@@ -48,15 +48,9 @@ func (v *FormReadiness) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := FormReadiness(value)
-	for _, existing := range AllowedFormReadinessEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid FormReadiness", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = FormReadiness(value)
+	return nil
 }
 
 // NewFormReadinessFromValue returns a pointer to a valid FormReadiness

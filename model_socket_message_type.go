@@ -58,15 +58,9 @@ func (v *SocketMessageType) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := SocketMessageType(value)
-	for _, existing := range AllowedSocketMessageTypeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid SocketMessageType", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = SocketMessageType(value)
+	return nil
 }
 
 // NewSocketMessageTypeFromValue returns a pointer to a valid SocketMessageType

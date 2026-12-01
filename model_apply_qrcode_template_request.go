@@ -181,7 +181,6 @@ func (o *ApplyQrcodeTemplateRequest) UnmarshalJSON(data []byte) (err error) {
 	varApplyQrcodeTemplateRequest := _ApplyQrcodeTemplateRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varApplyQrcodeTemplateRequest)
 
 	if err != nil {

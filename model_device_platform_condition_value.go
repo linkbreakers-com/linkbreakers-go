@@ -46,15 +46,9 @@ func (v *DevicePlatformConditionValue) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := DevicePlatformConditionValue(value)
-	for _, existing := range AllowedDevicePlatformConditionValueEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid DevicePlatformConditionValue", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = DevicePlatformConditionValue(value)
+	return nil
 }
 
 // NewDevicePlatformConditionValueFromValue returns a pointer to a valid DevicePlatformConditionValue

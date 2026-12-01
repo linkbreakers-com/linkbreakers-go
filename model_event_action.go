@@ -86,15 +86,9 @@ func (v *EventAction) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := EventAction(value)
-	for _, existing := range AllowedEventActionEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid EventAction", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = EventAction(value)
+	return nil
 }
 
 // NewEventActionFromValue returns a pointer to a valid EventAction

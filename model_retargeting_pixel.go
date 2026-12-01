@@ -44,15 +44,9 @@ func (v *RetargetingPixel) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := RetargetingPixel(value)
-	for _, existing := range AllowedRetargetingPixelEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid RetargetingPixel", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = RetargetingPixel(value)
+	return nil
 }
 
 // NewRetargetingPixelFromValue returns a pointer to a valid RetargetingPixel

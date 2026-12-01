@@ -173,7 +173,6 @@ func (o *AssistantCreateAttachmentUploadRequest) UnmarshalJSON(data []byte) (err
 	varAssistantCreateAttachmentUploadRequest := _AssistantCreateAttachmentUploadRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varAssistantCreateAttachmentUploadRequest)
 
 	if err != nil {

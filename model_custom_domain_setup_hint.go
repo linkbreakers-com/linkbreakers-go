@@ -42,15 +42,9 @@ func (v *CustomDomainSetupHint) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := CustomDomainSetupHint(value)
-	for _, existing := range AllowedCustomDomainSetupHintEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid CustomDomainSetupHint", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = CustomDomainSetupHint(value)
+	return nil
 }
 
 // NewCustomDomainSetupHintFromValue returns a pointer to a valid CustomDomainSetupHint

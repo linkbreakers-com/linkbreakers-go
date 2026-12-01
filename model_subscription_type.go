@@ -46,15 +46,9 @@ func (v *SubscriptionType) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := SubscriptionType(value)
-	for _, existing := range AllowedSubscriptionTypeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid SubscriptionType", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = SubscriptionType(value)
+	return nil
 }
 
 // NewSubscriptionTypeFromValue returns a pointer to a valid SubscriptionType

@@ -210,7 +210,6 @@ func (o *ThemeColor) UnmarshalJSON(data []byte) (err error) {
 	varThemeColor := _ThemeColor{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varThemeColor)
 
 	if err != nil {

@@ -46,15 +46,9 @@ func (v *CornersSquareType) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := CornersSquareType(value)
-	for _, existing := range AllowedCornersSquareTypeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid CornersSquareType", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = CornersSquareType(value)
+	return nil
 }
 
 // NewCornersSquareTypeFromValue returns a pointer to a valid CornersSquareType

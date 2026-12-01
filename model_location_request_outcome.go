@@ -44,15 +44,9 @@ func (v *LocationRequestOutcome) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := LocationRequestOutcome(value)
-	for _, existing := range AllowedLocationRequestOutcomeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid LocationRequestOutcome", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = LocationRequestOutcome(value)
+	return nil
 }
 
 // NewLocationRequestOutcomeFromValue returns a pointer to a valid LocationRequestOutcome

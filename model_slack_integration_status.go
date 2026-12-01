@@ -40,15 +40,9 @@ func (v *SlackIntegrationStatus) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := SlackIntegrationStatus(value)
-	for _, existing := range AllowedSlackIntegrationStatusEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid SlackIntegrationStatus", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = SlackIntegrationStatus(value)
+	return nil
 }
 
 // NewSlackIntegrationStatusFromValue returns a pointer to a valid SlackIntegrationStatus

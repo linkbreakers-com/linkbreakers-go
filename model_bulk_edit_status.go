@@ -38,15 +38,9 @@ func (v *BulkEditStatus) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := BulkEditStatus(value)
-	for _, existing := range AllowedBulkEditStatusEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid BulkEditStatus", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = BulkEditStatus(value)
+	return nil
 }
 
 // NewBulkEditStatusFromValue returns a pointer to a valid BulkEditStatus

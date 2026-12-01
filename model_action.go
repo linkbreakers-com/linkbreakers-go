@@ -38,15 +38,9 @@ func (v *Action) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := Action(value)
-	for _, existing := range AllowedActionEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid Action", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = Action(value)
+	return nil
 }
 
 // NewActionFromValue returns a pointer to a valid Action

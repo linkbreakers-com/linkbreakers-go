@@ -48,15 +48,9 @@ func (v *SocketErrorCode) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := SocketErrorCode(value)
-	for _, existing := range AllowedSocketErrorCodeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid SocketErrorCode", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = SocketErrorCode(value)
+	return nil
 }
 
 // NewSocketErrorCodeFromValue returns a pointer to a valid SocketErrorCode

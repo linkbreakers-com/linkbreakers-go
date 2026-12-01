@@ -36,15 +36,9 @@ func (v *LinkJobType) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := LinkJobType(value)
-	for _, existing := range AllowedLinkJobTypeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid LinkJobType", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = LinkJobType(value)
+	return nil
 }
 
 // NewLinkJobTypeFromValue returns a pointer to a valid LinkJobType

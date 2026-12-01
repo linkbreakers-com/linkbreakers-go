@@ -74,15 +74,9 @@ func (v *DeviceBrowserConditionValue) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := DeviceBrowserConditionValue(value)
-	for _, existing := range AllowedDeviceBrowserConditionValueEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid DeviceBrowserConditionValue", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = DeviceBrowserConditionValue(value)
+	return nil
 }
 
 // NewDeviceBrowserConditionValueFromValue returns a pointer to a valid DeviceBrowserConditionValue

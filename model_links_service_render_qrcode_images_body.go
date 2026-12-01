@@ -182,7 +182,6 @@ func (o *LinksServiceRenderQrcodeImagesBody) UnmarshalJSON(data []byte) (err err
 	varLinksServiceRenderQrcodeImagesBody := _LinksServiceRenderQrcodeImagesBody{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varLinksServiceRenderQrcodeImagesBody)
 
 	if err != nil {

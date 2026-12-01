@@ -40,15 +40,9 @@ func (v *AgentClaimStatus) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := AgentClaimStatus(value)
-	for _, existing := range AllowedAgentClaimStatusEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid AgentClaimStatus", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = AgentClaimStatus(value)
+	return nil
 }
 
 // NewAgentClaimStatusFromValue returns a pointer to a valid AgentClaimStatus

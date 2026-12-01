@@ -42,15 +42,9 @@ func (v *OutputFileFormat) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := OutputFileFormat(value)
-	for _, existing := range AllowedOutputFileFormatEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid OutputFileFormat", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = OutputFileFormat(value)
+	return nil
 }
 
 // NewOutputFileFormatFromValue returns a pointer to a valid OutputFileFormat

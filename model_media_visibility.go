@@ -38,15 +38,9 @@ func (v *MediaVisibility) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := MediaVisibility(value)
-	for _, existing := range AllowedMediaVisibilityEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid MediaVisibility", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = MediaVisibility(value)
+	return nil
 }
 
 // NewMediaVisibilityFromValue returns a pointer to a valid MediaVisibility

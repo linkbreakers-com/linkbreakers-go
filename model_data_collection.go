@@ -40,15 +40,9 @@ func (v *DataCollection) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := DataCollection(value)
-	for _, existing := range AllowedDataCollectionEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid DataCollection", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = DataCollection(value)
+	return nil
 }
 
 // NewDataCollectionFromValue returns a pointer to a valid DataCollection

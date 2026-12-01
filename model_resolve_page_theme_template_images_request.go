@@ -108,7 +108,6 @@ func (o *ResolvePageThemeTemplateImagesRequest) UnmarshalJSON(data []byte) (err 
 	varResolvePageThemeTemplateImagesRequest := _ResolvePageThemeTemplateImagesRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varResolvePageThemeTemplateImagesRequest)
 
 	if err != nil {

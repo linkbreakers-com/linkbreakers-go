@@ -44,15 +44,9 @@ func (v *WebhookSource) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := WebhookSource(value)
-	for _, existing := range AllowedWebhookSourceEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid WebhookSource", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = WebhookSource(value)
+	return nil
 }
 
 // NewWebhookSourceFromValue returns a pointer to a valid WebhookSource

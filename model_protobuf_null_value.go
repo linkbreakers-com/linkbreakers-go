@@ -34,15 +34,9 @@ func (v *ProtobufNullValue) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := ProtobufNullValue(value)
-	for _, existing := range AllowedProtobufNullValueEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid ProtobufNullValue", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = ProtobufNullValue(value)
+	return nil
 }
 
 // NewProtobufNullValueFromValue returns a pointer to a valid ProtobufNullValue

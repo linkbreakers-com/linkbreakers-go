@@ -38,15 +38,9 @@ func (v *DnsRecordType) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := DnsRecordType(value)
-	for _, existing := range AllowedDnsRecordTypeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid DnsRecordType", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = DnsRecordType(value)
+	return nil
 }
 
 // NewDnsRecordTypeFromValue returns a pointer to a valid DnsRecordType

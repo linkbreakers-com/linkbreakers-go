@@ -135,7 +135,6 @@ func (o *CompleteSlackOAuthRequest) UnmarshalJSON(data []byte) (err error) {
 	varCompleteSlackOAuthRequest := _CompleteSlackOAuthRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varCompleteSlackOAuthRequest)
 
 	if err != nil {

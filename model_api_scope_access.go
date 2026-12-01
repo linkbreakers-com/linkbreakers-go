@@ -38,15 +38,9 @@ func (v *ApiScopeAccess) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := ApiScopeAccess(value)
-	for _, existing := range AllowedApiScopeAccessEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid ApiScopeAccess", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = ApiScopeAccess(value)
+	return nil
 }
 
 // NewApiScopeAccessFromValue returns a pointer to a valid ApiScopeAccess

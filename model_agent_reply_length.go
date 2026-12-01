@@ -40,15 +40,9 @@ func (v *AgentReplyLength) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := AgentReplyLength(value)
-	for _, existing := range AllowedAgentReplyLengthEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid AgentReplyLength", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = AgentReplyLength(value)
+	return nil
 }
 
 // NewAgentReplyLengthFromValue returns a pointer to a valid AgentReplyLength

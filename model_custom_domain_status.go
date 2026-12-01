@@ -48,15 +48,9 @@ func (v *CustomDomainStatus) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := CustomDomainStatus(value)
-	for _, existing := range AllowedCustomDomainStatusEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid CustomDomainStatus", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = CustomDomainStatus(value)
+	return nil
 }
 
 // NewCustomDomainStatusFromValue returns a pointer to a valid CustomDomainStatus

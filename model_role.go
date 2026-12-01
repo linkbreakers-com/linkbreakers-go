@@ -40,15 +40,9 @@ func (v *Role) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := Role(value)
-	for _, existing := range AllowedRoleEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid Role", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = Role(value)
+	return nil
 }
 
 // NewRoleFromValue returns a pointer to a valid Role

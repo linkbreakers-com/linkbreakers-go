@@ -40,15 +40,9 @@ func (v *PageThemeBadgeShape) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := PageThemeBadgeShape(value)
-	for _, existing := range AllowedPageThemeBadgeShapeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid PageThemeBadgeShape", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = PageThemeBadgeShape(value)
+	return nil
 }
 
 // NewPageThemeBadgeShapeFromValue returns a pointer to a valid PageThemeBadgeShape

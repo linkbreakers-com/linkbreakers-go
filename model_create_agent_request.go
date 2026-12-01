@@ -478,7 +478,6 @@ func (o *CreateAgentRequest) UnmarshalJSON(data []byte) (err error) {
 	varCreateAgentRequest := _CreateAgentRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varCreateAgentRequest)
 
 	if err != nil {

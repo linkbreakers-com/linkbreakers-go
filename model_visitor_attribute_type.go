@@ -44,15 +44,9 @@ func (v *VisitorAttributeType) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := VisitorAttributeType(value)
-	for _, existing := range AllowedVisitorAttributeTypeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid VisitorAttributeType", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = VisitorAttributeType(value)
+	return nil
 }
 
 // NewVisitorAttributeTypeFromValue returns a pointer to a valid VisitorAttributeType

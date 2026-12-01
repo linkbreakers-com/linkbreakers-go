@@ -181,7 +181,6 @@ func (o *ApplyPageThemeTemplateRequest) UnmarshalJSON(data []byte) (err error) {
 	varApplyPageThemeTemplateRequest := _ApplyPageThemeTemplateRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varApplyPageThemeTemplateRequest)
 
 	if err != nil {

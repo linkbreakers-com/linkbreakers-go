@@ -38,15 +38,9 @@ func (v *QrcodeTemplateScope) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := QrcodeTemplateScope(value)
-	for _, existing := range AllowedQrcodeTemplateScopeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid QrcodeTemplateScope", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = QrcodeTemplateScope(value)
+	return nil
 }
 
 // NewQrcodeTemplateScopeFromValue returns a pointer to a valid QrcodeTemplateScope

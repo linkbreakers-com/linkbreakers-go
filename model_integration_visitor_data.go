@@ -40,15 +40,9 @@ func (v *IntegrationVisitorData) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := IntegrationVisitorData(value)
-	for _, existing := range AllowedIntegrationVisitorDataEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid IntegrationVisitorData", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = IntegrationVisitorData(value)
+	return nil
 }
 
 // NewIntegrationVisitorDataFromValue returns a pointer to a valid IntegrationVisitorData

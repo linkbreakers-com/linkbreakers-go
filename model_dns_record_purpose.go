@@ -42,15 +42,9 @@ func (v *DnsRecordPurpose) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := DnsRecordPurpose(value)
-	for _, existing := range AllowedDnsRecordPurposeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid DnsRecordPurpose", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = DnsRecordPurpose(value)
+	return nil
 }
 
 // NewDnsRecordPurposeFromValue returns a pointer to a valid DnsRecordPurpose

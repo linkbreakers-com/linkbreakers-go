@@ -56,15 +56,9 @@ func (v *FormFieldType) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := FormFieldType(value)
-	for _, existing := range AllowedFormFieldTypeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid FormFieldType", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = FormFieldType(value)
+	return nil
 }
 
 // NewFormFieldTypeFromValue returns a pointer to a valid FormFieldType

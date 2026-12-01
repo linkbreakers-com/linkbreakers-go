@@ -38,15 +38,9 @@ func (v *SortDirection) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := SortDirection(value)
-	for _, existing := range AllowedSortDirectionEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid SortDirection", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = SortDirection(value)
+	return nil
 }
 
 // NewSortDirectionFromValue returns a pointer to a valid SortDirection

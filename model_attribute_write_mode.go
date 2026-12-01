@@ -38,15 +38,9 @@ func (v *AttributeWriteMode) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := AttributeWriteMode(value)
-	for _, existing := range AllowedAttributeWriteModeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid AttributeWriteMode", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = AttributeWriteMode(value)
+	return nil
 }
 
 // NewAttributeWriteModeFromValue returns a pointer to a valid AttributeWriteMode

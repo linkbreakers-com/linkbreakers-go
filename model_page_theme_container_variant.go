@@ -38,15 +38,9 @@ func (v *PageThemeContainerVariant) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := PageThemeContainerVariant(value)
-	for _, existing := range AllowedPageThemeContainerVariantEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid PageThemeContainerVariant", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = PageThemeContainerVariant(value)
+	return nil
 }
 
 // NewPageThemeContainerVariantFromValue returns a pointer to a valid PageThemeContainerVariant

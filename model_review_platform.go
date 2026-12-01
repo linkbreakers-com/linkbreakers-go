@@ -40,15 +40,9 @@ func (v *ReviewPlatform) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := ReviewPlatform(value)
-	for _, existing := range AllowedReviewPlatformEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid ReviewPlatform", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = ReviewPlatform(value)
+	return nil
 }
 
 // NewReviewPlatformFromValue returns a pointer to a valid ReviewPlatform

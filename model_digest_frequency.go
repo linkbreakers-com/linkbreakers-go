@@ -40,15 +40,9 @@ func (v *DigestFrequency) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := DigestFrequency(value)
-	for _, existing := range AllowedDigestFrequencyEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid DigestFrequency", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = DigestFrequency(value)
+	return nil
 }
 
 // NewDigestFrequencyFromValue returns a pointer to a valid DigestFrequency

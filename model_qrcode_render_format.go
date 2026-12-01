@@ -42,15 +42,9 @@ func (v *QrcodeRenderFormat) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := QrcodeRenderFormat(value)
-	for _, existing := range AllowedQrcodeRenderFormatEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid QrcodeRenderFormat", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = QrcodeRenderFormat(value)
+	return nil
 }
 
 // NewQrcodeRenderFormatFromValue returns a pointer to a valid QrcodeRenderFormat

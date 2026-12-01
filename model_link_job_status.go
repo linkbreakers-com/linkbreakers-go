@@ -42,15 +42,9 @@ func (v *LinkJobStatus) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := LinkJobStatus(value)
-	for _, existing := range AllowedLinkJobStatusEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid LinkJobStatus", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = LinkJobStatus(value)
+	return nil
 }
 
 // NewLinkJobStatusFromValue returns a pointer to a valid LinkJobStatus

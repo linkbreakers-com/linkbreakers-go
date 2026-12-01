@@ -40,15 +40,9 @@ func (v *WebhookStatus) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := WebhookStatus(value)
-	for _, existing := range AllowedWebhookStatusEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid WebhookStatus", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = WebhookStatus(value)
+	return nil
 }
 
 // NewWebhookStatusFromValue returns a pointer to a valid WebhookStatus

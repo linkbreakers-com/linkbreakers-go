@@ -40,15 +40,9 @@ func (v *AgentKnowledgeItemStatus) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := AgentKnowledgeItemStatus(value)
-	for _, existing := range AllowedAgentKnowledgeItemStatusEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid AgentKnowledgeItemStatus", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = AgentKnowledgeItemStatus(value)
+	return nil
 }
 
 // NewAgentKnowledgeItemStatusFromValue returns a pointer to a valid AgentKnowledgeItemStatus

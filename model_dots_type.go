@@ -54,15 +54,9 @@ func (v *DotsType) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := DotsType(value)
-	for _, existing := range AllowedDotsTypeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid DotsType", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = DotsType(value)
+	return nil
 }
 
 // NewDotsTypeFromValue returns a pointer to a valid DotsType

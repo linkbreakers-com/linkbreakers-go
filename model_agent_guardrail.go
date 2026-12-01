@@ -46,15 +46,9 @@ func (v *AgentGuardrail) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := AgentGuardrail(value)
-	for _, existing := range AllowedAgentGuardrailEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid AgentGuardrail", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = AgentGuardrail(value)
+	return nil
 }
 
 // NewAgentGuardrailFromValue returns a pointer to a valid AgentGuardrail

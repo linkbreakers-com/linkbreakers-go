@@ -36,15 +36,9 @@ func (v *TriggeredBy) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := TriggeredBy(value)
-	for _, existing := range AllowedTriggeredByEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid TriggeredBy", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = TriggeredBy(value)
+	return nil
 }
 
 // NewTriggeredByFromValue returns a pointer to a valid TriggeredBy

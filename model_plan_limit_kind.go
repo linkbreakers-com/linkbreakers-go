@@ -44,15 +44,9 @@ func (v *PlanLimitKind) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := PlanLimitKind(value)
-	for _, existing := range AllowedPlanLimitKindEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid PlanLimitKind", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = PlanLimitKind(value)
+	return nil
 }
 
 // NewPlanLimitKindFromValue returns a pointer to a valid PlanLimitKind

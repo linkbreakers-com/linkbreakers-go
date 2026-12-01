@@ -40,15 +40,9 @@ func (v *ThemeColorThemeColorType) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := ThemeColorThemeColorType(value)
-	for _, existing := range AllowedThemeColorThemeColorTypeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid ThemeColorThemeColorType", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = ThemeColorThemeColorType(value)
+	return nil
 }
 
 // NewThemeColorThemeColorTypeFromValue returns a pointer to a valid ThemeColorThemeColorType

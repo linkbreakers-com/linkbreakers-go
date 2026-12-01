@@ -44,15 +44,9 @@ func (v *ChatBotOutcome) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := ChatBotOutcome(value)
-	for _, existing := range AllowedChatBotOutcomeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid ChatBotOutcome", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = ChatBotOutcome(value)
+	return nil
 }
 
 // NewChatBotOutcomeFromValue returns a pointer to a valid ChatBotOutcome

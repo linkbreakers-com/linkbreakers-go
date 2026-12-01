@@ -44,15 +44,9 @@ func (v *MediaUsage) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := MediaUsage(value)
-	for _, existing := range AllowedMediaUsageEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid MediaUsage", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = MediaUsage(value)
+	return nil
 }
 
 // NewMediaUsageFromValue returns a pointer to a valid MediaUsage

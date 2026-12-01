@@ -44,15 +44,9 @@ func (v *AgentTone) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := AgentTone(value)
-	for _, existing := range AllowedAgentToneEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid AgentTone", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = AgentTone(value)
+	return nil
 }
 
 // NewAgentToneFromValue returns a pointer to a valid AgentTone

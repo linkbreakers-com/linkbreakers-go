@@ -50,15 +50,9 @@ func (v *MediaUploadOrigin) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := MediaUploadOrigin(value)
-	for _, existing := range AllowedMediaUploadOriginEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid MediaUploadOrigin", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = MediaUploadOrigin(value)
+	return nil
 }
 
 // NewMediaUploadOriginFromValue returns a pointer to a valid MediaUploadOrigin

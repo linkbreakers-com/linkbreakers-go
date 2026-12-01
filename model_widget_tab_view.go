@@ -38,15 +38,9 @@ func (v *WidgetTabView) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := WidgetTabView(value)
-	for _, existing := range AllowedWidgetTabViewEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid WidgetTabView", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = WidgetTabView(value)
+	return nil
 }
 
 // NewWidgetTabViewFromValue returns a pointer to a valid WidgetTabView

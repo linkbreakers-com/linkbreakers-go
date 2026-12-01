@@ -439,7 +439,6 @@ func (o *WorkflowStepsDocumentStep) UnmarshalJSON(data []byte) (err error) {
 	varWorkflowStepsDocumentStep := _WorkflowStepsDocumentStep{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varWorkflowStepsDocumentStep)
 
 	if err != nil {

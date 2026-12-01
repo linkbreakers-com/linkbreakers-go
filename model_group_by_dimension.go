@@ -50,15 +50,9 @@ func (v *GroupByDimension) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := GroupByDimension(value)
-	for _, existing := range AllowedGroupByDimensionEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid GroupByDimension", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = GroupByDimension(value)
+	return nil
 }
 
 // NewGroupByDimensionFromValue returns a pointer to a valid GroupByDimension

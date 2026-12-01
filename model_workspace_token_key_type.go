@@ -38,15 +38,9 @@ func (v *WorkspaceTokenKeyType) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := WorkspaceTokenKeyType(value)
-	for _, existing := range AllowedWorkspaceTokenKeyTypeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid WorkspaceTokenKeyType", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = WorkspaceTokenKeyType(value)
+	return nil
 }
 
 // NewWorkspaceTokenKeyTypeFromValue returns a pointer to a valid WorkspaceTokenKeyType

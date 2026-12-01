@@ -40,15 +40,9 @@ func (v *ReviewRewardStatus) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := ReviewRewardStatus(value)
-	for _, existing := range AllowedReviewRewardStatusEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid ReviewRewardStatus", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = ReviewRewardStatus(value)
+	return nil
 }
 
 // NewReviewRewardStatusFromValue returns a pointer to a valid ReviewRewardStatus

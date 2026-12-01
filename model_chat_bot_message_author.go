@@ -38,15 +38,9 @@ func (v *ChatBotMessageAuthor) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := ChatBotMessageAuthor(value)
-	for _, existing := range AllowedChatBotMessageAuthorEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid ChatBotMessageAuthor", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = ChatBotMessageAuthor(value)
+	return nil
 }
 
 // NewChatBotMessageAuthorFromValue returns a pointer to a valid ChatBotMessageAuthor

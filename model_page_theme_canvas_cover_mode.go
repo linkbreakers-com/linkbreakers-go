@@ -40,15 +40,9 @@ func (v *PageThemeCanvasCoverMode) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := PageThemeCanvasCoverMode(value)
-	for _, existing := range AllowedPageThemeCanvasCoverModeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid PageThemeCanvasCoverMode", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = PageThemeCanvasCoverMode(value)
+	return nil
 }
 
 // NewPageThemeCanvasCoverModeFromValue returns a pointer to a valid PageThemeCanvasCoverMode

@@ -36,15 +36,9 @@ func (v *PlanFeature) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := PlanFeature(value)
-	for _, existing := range AllowedPlanFeatureEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid PlanFeature", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = PlanFeature(value)
+	return nil
 }
 
 // NewPlanFeatureFromValue returns a pointer to a valid PlanFeature

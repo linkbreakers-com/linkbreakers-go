@@ -40,15 +40,9 @@ func (v *BillingInterval) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := BillingInterval(value)
-	for _, existing := range AllowedBillingIntervalEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid BillingInterval", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = BillingInterval(value)
+	return nil
 }
 
 // NewBillingIntervalFromValue returns a pointer to a valid BillingInterval

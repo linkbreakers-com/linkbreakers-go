@@ -698,7 +698,6 @@ func (o *CreateLinkRequest) UnmarshalJSON(data []byte) (err error) {
 	varCreateLinkRequest := _CreateLinkRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varCreateLinkRequest)
 
 	if err != nil {

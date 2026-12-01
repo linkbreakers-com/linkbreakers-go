@@ -38,15 +38,9 @@ func (v *PageThemeQuestionStyle) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := PageThemeQuestionStyle(value)
-	for _, existing := range AllowedPageThemeQuestionStyleEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid PageThemeQuestionStyle", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = PageThemeQuestionStyle(value)
+	return nil
 }
 
 // NewPageThemeQuestionStyleFromValue returns a pointer to a valid PageThemeQuestionStyle

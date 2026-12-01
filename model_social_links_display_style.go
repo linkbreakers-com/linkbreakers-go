@@ -38,15 +38,9 @@ func (v *SocialLinksDisplayStyle) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := SocialLinksDisplayStyle(value)
-	for _, existing := range AllowedSocialLinksDisplayStyleEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid SocialLinksDisplayStyle", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = SocialLinksDisplayStyle(value)
+	return nil
 }
 
 // NewSocialLinksDisplayStyleFromValue returns a pointer to a valid SocialLinksDisplayStyle

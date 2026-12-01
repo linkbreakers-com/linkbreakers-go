@@ -38,15 +38,9 @@ func (v *ResponseFormat) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := ResponseFormat(value)
-	for _, existing := range AllowedResponseFormatEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid ResponseFormat", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = ResponseFormat(value)
+	return nil
 }
 
 // NewResponseFormatFromValue returns a pointer to a valid ResponseFormat

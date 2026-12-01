@@ -203,7 +203,6 @@ func (o *MediaServiceCreateReplaceUploadBody) UnmarshalJSON(data []byte) (err er
 	varMediaServiceCreateReplaceUploadBody := _MediaServiceCreateReplaceUploadBody{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varMediaServiceCreateReplaceUploadBody)
 
 	if err != nil {

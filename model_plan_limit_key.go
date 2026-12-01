@@ -52,15 +52,9 @@ func (v *PlanLimitKey) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := PlanLimitKey(value)
-	for _, existing := range AllowedPlanLimitKeyEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid PlanLimitKey", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = PlanLimitKey(value)
+	return nil
 }
 
 // NewPlanLimitKeyFromValue returns a pointer to a valid PlanLimitKey

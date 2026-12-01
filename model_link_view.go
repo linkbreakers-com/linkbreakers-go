@@ -36,15 +36,9 @@ func (v *LinkView) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := LinkView(value)
-	for _, existing := range AllowedLinkViewEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid LinkView", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = LinkView(value)
+	return nil
 }
 
 // NewLinkViewFromValue returns a pointer to a valid LinkView

@@ -137,7 +137,6 @@ func (o *BulkStepBranch) UnmarshalJSON(data []byte) (err error) {
 	varBulkStepBranch := _BulkStepBranch{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varBulkStepBranch)
 
 	if err != nil {

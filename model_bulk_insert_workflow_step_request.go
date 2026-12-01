@@ -256,7 +256,6 @@ func (o *BulkInsertWorkflowStepRequest) UnmarshalJSON(data []byte) (err error) {
 	varBulkInsertWorkflowStepRequest := _BulkInsertWorkflowStepRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varBulkInsertWorkflowStepRequest)
 
 	if err != nil {

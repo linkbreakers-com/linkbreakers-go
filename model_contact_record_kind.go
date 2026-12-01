@@ -40,15 +40,9 @@ func (v *ContactRecordKind) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := ContactRecordKind(value)
-	for _, existing := range AllowedContactRecordKindEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid ContactRecordKind", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = ContactRecordKind(value)
+	return nil
 }
 
 // NewContactRecordKindFromValue returns a pointer to a valid ContactRecordKind

@@ -44,15 +44,9 @@ func (v *DeviceType) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := DeviceType(value)
-	for _, existing := range AllowedDeviceTypeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid DeviceType", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = DeviceType(value)
+	return nil
 }
 
 // NewDeviceTypeFromValue returns a pointer to a valid DeviceType

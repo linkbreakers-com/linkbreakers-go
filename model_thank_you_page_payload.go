@@ -143,7 +143,6 @@ func (o *ThankYouPagePayload) UnmarshalJSON(data []byte) (err error) {
 	varThankYouPagePayload := _ThankYouPagePayload{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varThankYouPagePayload)
 
 	if err != nil {

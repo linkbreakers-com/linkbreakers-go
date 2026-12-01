@@ -108,7 +108,6 @@ func (o *WorkflowStepsServiceExportBody) UnmarshalJSON(data []byte) (err error) 
 	varWorkflowStepsServiceExportBody := _WorkflowStepsServiceExportBody{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varWorkflowStepsServiceExportBody)
 
 	if err != nil {

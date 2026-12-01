@@ -38,15 +38,9 @@ func (v *ContactOAuthEnvironment) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := ContactOAuthEnvironment(value)
-	for _, existing := range AllowedContactOAuthEnvironmentEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid ContactOAuthEnvironment", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = ContactOAuthEnvironment(value)
+	return nil
 }
 
 // NewContactOAuthEnvironmentFromValue returns a pointer to a valid ContactOAuthEnvironment

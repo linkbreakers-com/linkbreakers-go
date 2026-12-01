@@ -108,7 +108,6 @@ func (o *ResolveQrcodeImagesRequest) UnmarshalJSON(data []byte) (err error) {
 	varResolveQrcodeImagesRequest := _ResolveQrcodeImagesRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varResolveQrcodeImagesRequest)
 
 	if err != nil {

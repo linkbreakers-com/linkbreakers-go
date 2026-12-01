@@ -313,7 +313,6 @@ func (o *CreateMediaUploadRequest) UnmarshalJSON(data []byte) (err error) {
 	varCreateMediaUploadRequest := _CreateMediaUploadRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varCreateMediaUploadRequest)
 
 	if err != nil {

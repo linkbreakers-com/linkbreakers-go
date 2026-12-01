@@ -42,15 +42,9 @@ func (v *VisitorSortField) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := VisitorSortField(value)
-	for _, existing := range AllowedVisitorSortFieldEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid VisitorSortField", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = VisitorSortField(value)
+	return nil
 }
 
 // NewVisitorSortFieldFromValue returns a pointer to a valid VisitorSortField

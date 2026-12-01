@@ -94,15 +94,9 @@ func (v *LinkIntegrationKind) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := LinkIntegrationKind(value)
-	for _, existing := range AllowedLinkIntegrationKindEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid LinkIntegrationKind", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = LinkIntegrationKind(value)
+	return nil
 }
 
 // NewLinkIntegrationKindFromValue returns a pointer to a valid LinkIntegrationKind

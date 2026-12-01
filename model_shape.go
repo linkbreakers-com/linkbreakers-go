@@ -38,15 +38,9 @@ func (v *Shape) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := Shape(value)
-	for _, existing := range AllowedShapeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid Shape", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = Shape(value)
+	return nil
 }
 
 // NewShapeFromValue returns a pointer to a valid Shape

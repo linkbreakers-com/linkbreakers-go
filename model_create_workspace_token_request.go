@@ -180,7 +180,6 @@ func (o *CreateWorkspaceTokenRequest) UnmarshalJSON(data []byte) (err error) {
 	varCreateWorkspaceTokenRequest := _CreateWorkspaceTokenRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varCreateWorkspaceTokenRequest)
 
 	if err != nil {

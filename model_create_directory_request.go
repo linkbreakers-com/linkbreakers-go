@@ -145,7 +145,6 @@ func (o *CreateDirectoryRequest) UnmarshalJSON(data []byte) (err error) {
 	varCreateDirectoryRequest := _CreateDirectoryRequest{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varCreateDirectoryRequest)
 
 	if err != nil {

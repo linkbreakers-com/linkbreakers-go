@@ -38,15 +38,9 @@ func (v *ValidationInstructionsCustomDomainResponseValidationType) UnmarshalJSON
 	if err != nil {
 		return err
 	}
-	enumTypeValue := ValidationInstructionsCustomDomainResponseValidationType(value)
-	for _, existing := range AllowedValidationInstructionsCustomDomainResponseValidationTypeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid ValidationInstructionsCustomDomainResponseValidationType", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = ValidationInstructionsCustomDomainResponseValidationType(value)
+	return nil
 }
 
 // NewValidationInstructionsCustomDomainResponseValidationTypeFromValue returns a pointer to a valid ValidationInstructionsCustomDomainResponseValidationType

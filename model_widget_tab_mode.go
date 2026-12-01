@@ -38,15 +38,9 @@ func (v *WidgetTabMode) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := WidgetTabMode(value)
-	for _, existing := range AllowedWidgetTabModeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid WidgetTabMode", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = WidgetTabMode(value)
+	return nil
 }
 
 // NewWidgetTabModeFromValue returns a pointer to a valid WidgetTabMode

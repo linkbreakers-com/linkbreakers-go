@@ -52,15 +52,9 @@ func (v *MediaReferenceType) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := MediaReferenceType(value)
-	for _, existing := range AllowedMediaReferenceTypeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid MediaReferenceType", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = MediaReferenceType(value)
+	return nil
 }
 
 // NewMediaReferenceTypeFromValue returns a pointer to a valid MediaReferenceType

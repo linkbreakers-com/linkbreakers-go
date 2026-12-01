@@ -38,15 +38,9 @@ func (v *PageThemeTemplateScope) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := PageThemeTemplateScope(value)
-	for _, existing := range AllowedPageThemeTemplateScopeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid PageThemeTemplateScope", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = PageThemeTemplateScope(value)
+	return nil
 }
 
 // NewPageThemeTemplateScopeFromValue returns a pointer to a valid PageThemeTemplateScope

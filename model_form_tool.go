@@ -44,15 +44,9 @@ func (v *FormTool) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := FormTool(value)
-	for _, existing := range AllowedFormToolEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid FormTool", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = FormTool(value)
+	return nil
 }
 
 // NewFormToolFromValue returns a pointer to a valid FormTool

@@ -40,15 +40,9 @@ func (v *FormConnectionStatus) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := FormConnectionStatus(value)
-	for _, existing := range AllowedFormConnectionStatusEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid FormConnectionStatus", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = FormConnectionStatus(value)
+	return nil
 }
 
 // NewFormConnectionStatusFromValue returns a pointer to a valid FormConnectionStatus

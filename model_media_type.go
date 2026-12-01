@@ -44,15 +44,9 @@ func (v *MediaType) UnmarshalJSON(src []byte) error {
 	if err != nil {
 		return err
 	}
-	enumTypeValue := MediaType(value)
-	for _, existing := range AllowedMediaTypeEnumValues {
-		if existing == enumTypeValue {
-			*v = enumTypeValue
-			return nil
-		}
-	}
-
-	return fmt.Errorf("%+v is not a valid MediaType", value)
+	// A value the API added after this release is kept: IsValid reports it.
+	*v = MediaType(value)
+	return nil
 }
 
 // NewMediaTypeFromValue returns a pointer to a valid MediaType

@@ -256,7 +256,6 @@ func (o *AgentsServiceCreateKnowledgeItemBody) UnmarshalJSON(data []byte) (err e
 	varAgentsServiceCreateKnowledgeItemBody := _AgentsServiceCreateKnowledgeItemBody{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
 	err = decoder.Decode(&varAgentsServiceCreateKnowledgeItemBody)
 
 	if err != nil {
