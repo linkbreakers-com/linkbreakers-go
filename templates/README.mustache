@@ -8,6 +8,20 @@ Official Go SDK for the Linkbreakers API, auto-generated from OpenAPI specificat
 go get github.com/linkbreakers-com/linkbreakers-go
 ```
 
+## Get an API token
+
+No account? One command creates a workspace and its API token, with nothing to install:
+
+```bash
+npx -y linkbreakers-cli signup --email you@example.com
+```
+
+The email receives a link and a 6-digit code to claim the workspace; an unclaimed workspace is deleted with everything in it 24 hours after signup. The CLI saves the token in its config file: `npx -y linkbreakers-cli auth status` prints that file's path (`config_path`), and its `token` field is the token this SDK takes.
+
+Have an account? Create a token at https://app.linkbreakers.com/workspace/dashboard/api-tokens.
+
+The free plan includes 5 links a month. Each link has a QR code: a scan adds `lbsrc=qrcode` to the destination and a direct click does not, so your own analytics can tell scans from clicks.
+
 ## Usage
 
 ```go
@@ -51,7 +65,7 @@ Each API is a field on the client (`client.LinksAPI`, `client.VisitorsAPI`, ...)
 
 ## Authentication
 
-The SDK uses Bearer token authentication. Put your workspace API token in the context passed to each call with `linkbreakers.ContextAccessToken`, as in the example above. Get a token from the [Linkbreakers dashboard](https://app.linkbreakers.com/settings/api).
+The SDK uses Bearer token authentication. Put your workspace API token in the context passed to each call with `linkbreakers.ContextAccessToken`, as in the example above. Get a token from the [Linkbreakers dashboard](https://app.linkbreakers.com/workspace/dashboard/api-tokens).
 
 ## API Documentation
 
