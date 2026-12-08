@@ -48,7 +48,7 @@ info:
 
     Send a `Linkbreakers-Client` request header saying which client made the call: `<client>/<version> (<details>)`, for example `my-integration/1.2.0 (python 3.12; linux)`. The official SDKs, the CLI and the MCP bridge set it for you, as `sdk-python/2.3.1 (python 3.12.4; linux)` or `cli/1.4.0 (darwin arm64)`. It is optional and changes nothing about how a request is handled; it tells us which clients and versions are in use, so we know what can be retired and what to fix first. Keep the details short and free of personal data. Browsers may send it too: it is allowed by CORS.
   title: Linkbreakers API
-  version: 1.205.5
+  version: 1.206.0
   x-api-versioning:
     compatibility: additive changes only within a version
     currentVersion: v1
@@ -5303,6 +5303,78 @@ paths:
       - oauth2:
         - links:write
       summary: Create a new media link
+      tags:
+      - Links
+      x-required-scope: links:write
+  /v1/links/shorten-text:
+    post:
+      description: |-
+        Finds every address starting with `http://` or `https://` in `text`, in plain text, Markdown links (`[label](https://...)`) and HTML `href` attributes, and replaces each with a short link of the workspace. The punctuation around an address stays where it was: the full stop after `https://example.com.` is kept after the short link. Addresses that already are the workspace's short links (its short domain and its custom domains) are left as they are. No QR code is drawn for these links.
+
+        The same address appears once in `links`, in the order it first appears, and every occurrence of it is replaced by the same short link. Without `recipient`, an address already shortened by this call with the same campaign, domain and workflow reuses its link instead of creating another one; with `recipient`, each recipient gets their own link, reused the same way. A link made for a recipient identifies its visitor as that person on every click (an email or a phone number becomes the visitor's identity, any other value is saved as the visitor's `recipient` attribute), so analytics show who clicked.
+
+        To put a workflow in front of the address (a form, a page, a chat bot), pass `workflowFromLinkId`, a link whose workflow each new link copies, or `workflow`, a document made by `POST /v1/links/{linkId}/workflow-steps/export`. Every redirect step of the copy sends the visitor to the address from the text. Without either, each link redirects straight to its address.
+
+        Each new link counts against the workspace's platform credits like any link; a reused link costs nothing. When the credits run out part way, the links that fit are created, the others are listed in `skipped` with the reason `SHORTEN_TEXT_SKIP_REASON_NOT_ENOUGH_CREDITS`, and the text keeps their original address. Up to 50 distinct addresses per call, 10 when a workflow is copied, and up to 100,000 characters of text. Links created carry `shortenTextKey` in their metadata, with `campaign` and `recipient` when given.
+
+        Requires the `links:write` scope.
+      operationId: LinksService_ShortenText
+      parameters:
+      - description: "A unique value per request, such as a UUID, that makes retrying\
+          \ it safe: a retry with the same key and body returns the first response\
+          \ instead of acting twice."
+        explode: false
+        in: header
+        name: Idempotency-Key
+        required: false
+        schema:
+          maxLength: 255
+          minLength: 1
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ShortenTextRequest"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShortenTextResponse"
+          description: Everything worked as expected.
+          headers:
+            Idempotent-Replayed:
+              $ref: "#/components/headers/Idempotent-Replayed"
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimit-Policy"
+            RateLimit-Remaining:
+              $ref: "#/components/headers/RateLimit-Remaining"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+          description: Unexpected error
+          headers:
+            RateLimit:
+              $ref: "#/components/headers/RateLimit"
+            RateLimit-Policy:
+              $ref: "#/components/headers/RateLimit-Policy"
+            RateLimit-Remaining:
+              $ref: "#/components/headers/RateLimit-Remaining"
+      security:
+      - bearerAuth:
+        - links:write
+      - oauth2:
+        - links:write
+      summary: Shorten every link in a text
       tags:
       - Links
       x-required-scope: links:write
@@ -32067,6 +32139,184 @@ components:
           example: 2026-03-21T12:47:13Z
           format: date-time
           title: When the visitor shared it
+          type: string
+    ShortenTextRequest:
+      description: "A text whose links are to be shortened, and how."
+      example:
+        workflow: ""
+        recipient: jane@example.com
+        campaign: spring-booking-reminders
+        text: "Hi Jane, your table is booked: https://example.com/booking/4821. Menu:\
+          \ https://example.com/menu."
+        customDomainId: d290f1ee-6c54-4b01-90e6-d701748f0851
+        workflowFromLinkId: 6e2b7f40-3c1a-4d8e-9b25-7a0f1c3d5e82
+        tags:
+        - sms
+      properties:
+        campaign:
+          description: |-
+            The campaign the message belongs to. It is added to every new link as a
+            tag and saved in its metadata, and an address shortened again in the same
+            campaign reuses its link.
+          example: spring-booking-reminders
+          type: string
+        customDomainId:
+          description: |-
+            The custom domain of the workspace the short links use (UUID). Empty
+            uses the workspace's default short domain.
+          example: d290f1ee-6c54-4b01-90e6-d701748f0851
+          type: string
+        recipient:
+          description: |-
+            The person the message goes to: an email address, a phone number with
+            its country code (+14155550123), or your own id for that person, up to
+            200 characters. Each address gets a link of its own for this person,
+            and a click on it identifies the visitor as them: an email or a phone
+            number becomes the visitor's identity, any other value is saved as the
+            visitor's `recipient` attribute. Empty makes links shared by everyone.
+          example: jane@example.com
+          type: string
+        tags:
+          description: Tags given to every new link. A tag that does not exist is
+            created.
+          example:
+          - sms
+          items:
+            type: string
+          type: array
+        text:
+          description: |-
+            The message, as you are about to send it: plain text, Markdown or HTML,
+            up to 100,000 characters. Addresses must start with `http://` or
+            `https://`.
+          example: "Hi Jane, your table is booked: https://example.com/booking/4821.\
+            \ Menu: https://example.com/menu."
+          type: string
+        workflow:
+          allOf:
+          - $ref: "#/components/schemas/WorkflowStepsDocument"
+          description: |-
+            The workflow each new link gets, as the document
+            `POST /v1/links/{linkId}/workflow-steps/export` returns. It must name the
+            step the visit leads to in `entry`. Every redirect step sends the visitor
+            to the address from the text. Cannot be combined with
+            `workflowFromLinkId`.
+        workflowFromLinkId:
+          description: |-
+            A link of the workspace (UUID) whose workflow each new link copies: its
+            steps, their settings and the connections between them, with every
+            redirect sent to the address from the text. Cannot be combined with
+            `workflow`.
+          example: 6e2b7f40-3c1a-4d8e-9b25-7a0f1c3d5e82
+          type: string
+      required:
+      - text
+    ShortenTextResponse:
+      description: The text with its links shortened.
+      example:
+        links:
+        - linkId: 1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed
+          shortUrl: https://linkbreak.ing/4BnH-R19p
+          originalUrl: https://example.com/booking/4821
+          reused: false
+        - linkId: 1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed
+          shortUrl: https://linkbreak.ing/4BnH-R19p
+          originalUrl: https://example.com/booking/4821
+          reused: false
+        text: "Hi Jane, your table is booked: https://linkbreak.ing/4BnH-R19p. Menu:\
+          \ https://example.com/menu."
+        skipped:
+        - reason: SHORTEN_TEXT_SKIP_REASON_NOT_ENOUGH_CREDITS
+          originalUrl: https://example.com/menu
+          message: "The workspace ran out of platform credits: top up credits or upgrade\
+            \ the plan, then send the text again."
+        - reason: SHORTEN_TEXT_SKIP_REASON_NOT_ENOUGH_CREDITS
+          originalUrl: https://example.com/menu
+          message: "The workspace ran out of platform credits: top up credits or upgrade\
+            \ the plan, then send the text again."
+      properties:
+        links:
+          description: "Each address shortened, once, in the order it first appears\
+            \ in the text."
+          items:
+            $ref: "#/components/schemas/ShortenedTextLink"
+          type: array
+        skipped:
+          description: "Each address left as it was, once, with the reason."
+          items:
+            $ref: "#/components/schemas/ShortenTextSkippedUrl"
+          type: array
+        text:
+          description: |-
+            The text with every shortened address replaced by its short link, and
+            everything else, punctuation included, as it was.
+          example: "Hi Jane, your table is booked: https://linkbreak.ing/4BnH-R19p.\
+            \ Menu: https://example.com/menu."
+          type: string
+    ShortenTextSkipReason:
+      default: SHORTEN_TEXT_SKIP_REASON_UNSPECIFIED
+      description: |-
+        Why an address of the text was not shortened.
+
+         - SHORTEN_TEXT_SKIP_REASON_ALREADY_SHORT: The address already is a short link of the workspace, on its short
+        domain or one of its custom domains.
+         - SHORTEN_TEXT_SKIP_REASON_DESTINATION_REFUSED: The address cannot be shortened: it was found harmful, its domain is
+        blocked, or it cannot be read. The message says which.
+         - SHORTEN_TEXT_SKIP_REASON_NOT_ENOUGH_CREDITS: The workspace ran out of platform credits before this link: top up
+        credits or upgrade the plan, then send the text again.
+         - SHORTEN_TEXT_SKIP_REASON_WORKFLOW_NOT_COPIED: The workflow could not be copied onto this address's link, so no link was
+        kept for it. The message says why.
+      enum:
+      - SHORTEN_TEXT_SKIP_REASON_UNSPECIFIED
+      - SHORTEN_TEXT_SKIP_REASON_ALREADY_SHORT
+      - SHORTEN_TEXT_SKIP_REASON_DESTINATION_REFUSED
+      - SHORTEN_TEXT_SKIP_REASON_NOT_ENOUGH_CREDITS
+      - SHORTEN_TEXT_SKIP_REASON_WORKFLOW_NOT_COPIED
+      type: string
+    ShortenTextSkippedUrl:
+      description: An address of the text that was left as it was.
+      example:
+        reason: SHORTEN_TEXT_SKIP_REASON_NOT_ENOUGH_CREDITS
+        originalUrl: https://example.com/menu
+        message: "The workspace ran out of platform credits: top up credits or upgrade\
+          \ the plan, then send the text again."
+      properties:
+        message:
+          description: "What happened, in words."
+          example: "The workspace ran out of platform credits: top up credits or upgrade\
+            \ the plan, then send the text again."
+          type: string
+        originalUrl:
+          description: The address as it is in the text.
+          example: https://example.com/menu
+          type: string
+        reason:
+          allOf:
+          - $ref: "#/components/schemas/ShortenTextSkipReason"
+          example: SHORTEN_TEXT_SKIP_REASON_NOT_ENOUGH_CREDITS
+    ShortenedTextLink:
+      description: An address of the text and the short link that replaced it.
+      example:
+        linkId: 1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed
+        shortUrl: https://linkbreak.ing/4BnH-R19p
+        originalUrl: https://example.com/booking/4821
+        reused: false
+      properties:
+        linkId:
+          description: The link's ID (UUID).
+          example: 1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed
+          type: string
+        originalUrl:
+          description: The address as it was in the text.
+          example: https://example.com/booking/4821
+          type: string
+        reused:
+          description: True when an existing link was reused rather than created.
+          example: false
+          type: boolean
+        shortUrl:
+          description: The short link now in its place.
+          example: https://linkbreak.ing/4BnH-R19p
           type: string
     SlackChannel:
       example:

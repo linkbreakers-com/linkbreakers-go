@@ -528,6 +528,11 @@ model_review_reward_status.go
 model_role.go
 model_shape.go
 model_shared_location.go
+model_shorten_text_request.go
+model_shorten_text_response.go
+model_shorten_text_skip_reason.go
+model_shorten_text_skipped_url.go
+model_shortened_text_link.go
 model_slack_channel.go
 model_slack_integration.go
 model_slack_integration_status.go
